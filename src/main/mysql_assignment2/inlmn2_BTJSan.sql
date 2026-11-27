@@ -46,3 +46,12 @@ values ('2026-01-10', 1, 'Vaccination', 450),
        ('2026-04-05', 3, 'Kontroll', 300),
        ('2026-02-28', 4, 'Tandkontroll', 350),
        ('2025-03-25', 5, 'Blodprov', 750);
+
+select count(*)
+from owner;
+
+select count(*)
+from pet;
+
+select count(*)
+from visit;
