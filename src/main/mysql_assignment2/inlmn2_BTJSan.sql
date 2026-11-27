@@ -1,3 +1,5 @@
+-- 1. Se svar i README
+-- 2. Skapa databasen och tabeller. Uppdaterad för 4. pet.name not null etc.
 create database vetclinic;
 use vetclinic;
 
@@ -5,12 +7,12 @@ create table owner (
     owner_id int auto_increment primary key,
     owner_first_name varchar(255),
     owner_last_name varchar(255),
-    owner_phone varchar(15)
+    owner_phone varchar(15) unique
 );
 
 create table pet (
     pet_id int auto_increment primary key,
-    pet_name varchar(255),
+    pet_name varchar(255) not null,
     species varchar(255),
     owner_id int,
     foreign key (owner_id) references owner (owner_id)
@@ -22,9 +24,10 @@ create table visit (
     pet_id int,
     foreign key (pet_id) references pet (pet_id),
     diagnosis varchar(255),
-    fee int
+    fee int check ( fee >= 0 )
 );
 
+-- 3. Lägg till ägare, djur och besök samt select count(*) för respektive tabell.
 insert into owner (owner_first_name, owner_last_name, owner_phone)
 values ('Anna', 'Berg', '070-111 11 11'),
        ('Erik', 'Holm', '070-222 22 22'),
@@ -55,3 +58,11 @@ from pet;
 
 select count(*)
 from visit;
+
+-- 5. Bryta mot två regler, foreign key och check. Se svar i README.
+insert into pet (pet_name, species, owner_id)
+value ('Doris', 'Marsvin', 0);
+
+insert into visit (visit_date, pet_id, diagnosis, fee)
+value ('2026-10-20', 2, 'Tandkontroll', -500);
+
