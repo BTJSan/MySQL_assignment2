@@ -5,7 +5,7 @@ create table owner (
     owner_id int auto_increment primary key,
     owner_first_name varchar(255),
     owner_last_name varchar(255),
-    owner_phone varchar(11)
+    owner_phone varchar(15)
 );
 
 create table pet (
@@ -24,3 +24,25 @@ create table visit (
     diagnosis varchar(255),
     fee int
 );
+
+insert into owner (owner_first_name, owner_last_name, owner_phone)
+values ('Anna', 'Berg', '070-111 11 11'),
+       ('Erik', 'Holm', '070-222 22 22'),
+       ('Sara', 'Lind', '070-333 33 33'),
+       ('Björn', 'Sandberg', '070-444 44 44');
+
+insert into pet (pet_name, species, owner_id)
+values ('Rex', 'Hund', 1),
+       ('Misse', 'Katt', 1),
+       ('Bella', 'Hund', 2),
+       ('Pelle', 'Kanin', 3),
+       ('Smilla', 'Katt', 4);
+
+insert into visit (visit_date, pet_id, diagnosis, fee)
+values ('2026-01-10', 1, 'Vaccination', 450),
+       ('2026-03-02', 1, 'Kloklippning', 150),
+       ('2026-02-14', 2, 'Öroninflammation', 600),
+       ('2026-01-20', 3, 'Hälta', 800),
+       ('2026-04-05', 3, 'Kontroll', 300),
+       ('2026-02-28', 4, 'Tandkontroll', 350),
+       ('2025-03-25', 5, 'Blodprov', 750);
