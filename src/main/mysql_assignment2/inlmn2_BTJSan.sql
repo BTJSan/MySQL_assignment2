@@ -66,3 +66,14 @@ value ('Doris', 'Marsvin', 0);
 insert into visit (visit_date, pet_id, diagnosis, fee)
 value ('2026-10-20', 2, 'Tandkontroll', -500);
 
+-- 6. Starta en transaktion, lägg till ny ägare, flytta ett husdjur och avsluta med commit.
+start transaction;
+
+insert into owner (owner_first_name, owner_last_name, owner_phone)
+value ('Malin', 'Skoog', '070-555 55 55');
+
+update pet
+set owner_id = 5
+where pet_id = 2;
+
+commit;
