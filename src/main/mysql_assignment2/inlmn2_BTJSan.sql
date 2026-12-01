@@ -77,3 +77,25 @@ set owner_id = 5
 where pet_id = 2;
 
 commit;
+
+-- 9. Lägg till species-tabell samt uppdatera pet-tabellen med foreign key för species_id.
+create table species (
+    species_id int auto_increment primary key,
+    species_name varchar(255)
+);
+
+insert into species (species_name)
+select distinct species
+from pet;
+
+alter table pet
+add column species_id int,
+add foreign key (species_id) references species(species_id);
+
+update pet
+join species on pet.species = species.species_name
+set pet.species_id = species.species_id
+where pet.pet_id > 0;
+
+alter table pet
+drop column species;

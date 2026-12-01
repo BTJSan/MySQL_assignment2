@@ -22,4 +22,19 @@ insert into visit (visit_date, pet_id, diagnosis, fee)
 value ('2026-10-20', 2, 'Tandkontroll', -500);  
   
 Felmeddelande:  
-[HY000][3819] Check constraint 'visit_chk_1' is violated.
+[HY000][3819] Check constraint 'visit_chk_1' is violated.  
+  
+### Del C:  
+  
+***9***  
+Med en separat species-tabell förhindrar man i första hand insättningsanomali (insertion anomaly). Poängen med det här  
+är att användaren inte ska riskera att föra in fel information i databasen. T.ex. skulle det vara möjligt att skriva  
+'Hund', 'hund' eller till och med 'Tamhund'. Redan där har det blivit tre olika arter utifrån vad man söker på i databasen.  
+  
+***10***  
+Ett exempel när det kan vara bra att inte normalisera data för långt är historisk spårbarhet.  
+Om vi tar veterinärkliniken som exempel (som vi ändå jobbar med) kan en ägare komma in för en behandling för sitt djur,  
+varefter priset för behandlingen uppdateras. Det gör inte att ägarens betalning förändras.  
+Alltså: Ägaren kommer in med sin hund för vaccinering (500:-). Efter ett tag höjs priset till 600:-.  
+Söker man tillbaka på kundens tidigare betalningar ska det fortfarande stå 500:-, den har inte automatiskt betalat mer  
+bara för att kostnader har förändrats.
