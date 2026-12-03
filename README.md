@@ -24,6 +24,29 @@ value ('2026-10-20', 2, 'Tandkontroll', -500);
 Felmeddelande:  
 [HY000][3819] Check constraint 'visit_chk_1' is violated.  
   
+### Del B:  
+  
+***7***  
+JDBC:  
+"select * from pet"  
+  
+JPA:  
+[Hibernate]
+select
+p1_0.pet_id,
+p1_0.owner_id,
+p1_0.pet_name,
+p1_0.species_id
+from
+pet p1_0  
+  
+Som det ser ut för mig skriver man en vanlig SQL-fråga i JDBC skickas in som en String. Det gör att den behöver se  
+ut som en standard SQL-fråga som den ska se ut när man manuellt ställer frågor mot en databas.  
+  
+JPA däremot skapar alias för respektive kolumn, i övrigt fungerar den som en vanlig SQL-fråga.  
+  
+Med andra ord: *select* * och *select (lista på alias)* hanteras av databasen på samma sätt av databasen.
+  
 ### Del C:  
   
 ***9***  

@@ -4,7 +4,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceConfiguration;
-import org.hibernate.cfg.AvailableSettings;
+import java.util.List;
 
 public class Main {
 
@@ -24,7 +24,11 @@ public class Main {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config);
              EntityManager em = emf.createEntityManager()) {
 
+            List<Pet> pets = em.createQuery("select p from Pet p", Pet.class).getResultList();
 
+            for (Pet p : pets) {
+                IO.println("Id: " + p.getId() + " Name: " + p.getPetName());
+            }
 
         }
 
